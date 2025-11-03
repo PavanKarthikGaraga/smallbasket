@@ -1,8 +1,9 @@
 import { Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import User from '../models/User';
-import { AuthRequest, AuthResponse, ApiResponse } from '../types';
+import User from '../models/User.ts';
+import { AuthRequest, AuthResponse, ApiResponse } from '../types/index.ts';
+
 
 export const register = async (
   req: Request<{}, ApiResponse<AuthResponse>, AuthRequest>,

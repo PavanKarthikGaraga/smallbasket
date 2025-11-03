@@ -5,8 +5,8 @@ import {
   getCategories,
   createProduct,
   updateProduct,
-} from '../controllers/productController';
-import { authenticateToken, requireRole } from '../middleware/auth';
+} from '../controllers/productController.ts';
+import { authenticateToken, requireRole } from '../middleware/auth.ts';
 
 const router = Router();
 

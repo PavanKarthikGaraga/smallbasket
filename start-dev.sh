@@ -27,7 +27,7 @@ npm run dev &
 BACKEND_PID=$!
 
 echo "📱 Starting Frontend Server..."
-cd ../SmallBasket
+cd ../basket
 npx expo start &
 FRONTEND_PID=$!
 

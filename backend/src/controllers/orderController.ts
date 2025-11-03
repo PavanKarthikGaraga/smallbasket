@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
-import Order from '../models/Order';
-import User from '../models/User';
-import { AuthenticatedRequest } from '../middleware/auth';
-import { ApiResponse } from '../types';
+import Order from '../models/Order.ts';
+import User from '../models/User.ts';
+import { AuthenticatedRequest } from '../middleware/auth.ts';
+import { ApiResponse } from '../types/index.ts';
 
 export const getOrders = async (
   req: AuthenticatedRequest,

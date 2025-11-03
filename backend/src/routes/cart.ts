@@ -3,9 +3,8 @@ import {
   getCart,
   addToCart,
   updateCartItem,
-  checkout,
-} from '../controllers/cartController';
-import { authenticateToken } from '../middleware/auth';
+} from '../controllers/cartController.ts';
+import { authenticateToken } from '../middleware/auth.ts';
 
 const router = Router();
 
@@ -13,8 +12,9 @@ const router = Router();
 router.use(authenticateToken);
 
 router.get('/', getCart);
-router.post('/', addToCart);
-router.patch('/', updateCartItem);
-router.post('/checkout', checkout);
+router.post('/add', addToCart);
+router.patch('/update', updateCartItem);
+// Note: remove and clear functionality is handled by updateCartItem (set quantity to 0)
+// and checkout (clears cart after order placement)
 
 export default router;

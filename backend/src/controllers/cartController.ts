@@ -1,9 +1,9 @@
 import { Request, Response } from 'express';
-import User from '../models/User';
-import Product from '../models/Product';
-import Order from '../models/Order';
-import { AuthenticatedRequest } from '../middleware/auth';
-import { ApiResponse } from '../types';
+import User from '../models/User.ts';
+import Product from '../models/Product.ts';
+import Order from '../models/Order.ts';
+import { AuthenticatedRequest } from '../middleware/auth.ts';
+import { ApiResponse } from '../types/index.ts';
 
 export const getCart = async (
   req: AuthenticatedRequest,

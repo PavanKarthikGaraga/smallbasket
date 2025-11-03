@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
-import Product from '../models/Product';
-import { ApiResponse } from '../types';
+import Product from '../models/Product.ts';
+import { ApiResponse } from '../types/index.ts';
 
 export const getProducts = async (
   req: Request,
@@ -41,10 +41,17 @@ export const getProducts = async (
 
     const total = await Product.countDocuments(query);
 
+    // Transform products to include 'id' field
+    const transformedProducts = products.map(product => ({
+      id: product._id,
+      ...product.toObject(),
+      _id: undefined,
+    }));
+
     res.json({
       success: true,
       data: {
-        products,
+        products: transformedProducts,
         pagination: {
           page: pageNum,
           limit: limitNum,
@@ -77,9 +84,16 @@ export const getProductById = async (
       });
     }
 
+    // Transform product to include 'id' field
+    const transformedProduct = {
+      id: product._id,
+      ...product.toObject(),
+      _id: undefined,
+    };
+
     res.json({
       success: true,
-      data: product,
+      data: transformedProduct,
     });
   } catch (error) {
     console.error('Get product by ID error:', error);

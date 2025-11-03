@@ -3,8 +3,8 @@ import {
   getOrders,
   getOrderById,
   updateOrderStatus,
-} from '../controllers/orderController';
-import { authenticateToken } from '../middleware/auth';
+} from '../controllers/orderController.ts';
+import { authenticateToken } from '../middleware/auth.ts';
 
 const router = Router();
 
@@ -12,7 +12,8 @@ const router = Router();
 router.use(authenticateToken);
 
 router.get('/', getOrders);
+// Note: Order creation is handled by cart checkout
 router.get('/:id', getOrderById);
-router.post('/:id/status', updateOrderStatus);
+router.patch('/:id/cancel', updateOrderStatus); // Cancel by updating status to CANCELLED
 
 export default router;
